@@ -2,30 +2,50 @@ import http from 'node:http'
 import {readFileSync} from 'node:fs'
 const home=readFileSync(new URL('./index.html',import.meta.url))
 const key=process.env.COINGECKO_PRO_API_KEY
-let cache,pending
-async function getPools(){
- const urls=['https://api.geckoterminal.com/api/v2/networks/solana/trending_pools']
- if(key)urls.unshift('https://pro-api.coingecko.com/api/v3/onchain/networks/solana/trending_pools')
- for(const url of urls){
-  const pro=url.includes('pro-api.')
+const cache=new Map(),pending=new Map()
+const sources=[['GeckoTerminal','https://api.geckoterminal.com/api/v2/networks/solana/',{}]]
+if(key)sources.unshift(['CoinGecko API','https://pro-api.coingecko.com/api/v3/onchain/networks/solana/',{'x-cg-pro-api-key':key}])
+let minute=0,requests=0
+async function read(route,id){
+ const path=route==='pools'?'trending_pools':route==='token'?'tokens/'+id+'/pools':'pools/'+id+'/ohlcv/hour?aggregate=1&limit=168&currency=usd'
+ for(const [provider,root,headers] of sources){
   try{
-   const res=await fetch(url,{headers:pro?{'x-cg-pro-api-key':key}:{},signal:AbortSignal.timeout(3800),redirect:'error'})
+   const res=await fetch(root+path,{headers,signal:AbortSignal.timeout(4100),redirect:'error'})
    if(!res.ok)continue
-   const {data}=await res.json()
-   if(data.filter(a=>a.attributes.transactions?.h24?.unique_traders>0).length<2)continue
-   return cache={fallback:Boolean(key&&!pro),at:Date.now(),provider:pro?'CoinGecko API':'GeckoTerminal',data:data.map(({attributes:{address,name,transactions,volume_usd}})=>({attributes:{address,name,transactions,volume_usd}}))}
+   const body=await res.json()
+   let data
+   if(route==='history'){
+    data=body.data.attributes.ohlcv_list.map(c=>[c[0],c[5]]).filter(([t,v])=>Number.isSafeInteger(t)&&Number.isFinite(v)&&v>=0)
+    if(!data.length)continue
+   }else{
+    data=body.data.map(({attributes:{address,name,transactions,volume_usd}})=>({attributes:{address,name,transactions,volume_usd}}))
+    if(data.filter(a=>a.attributes.transactions?.h1?.unique_traders>0).length<(route==='pools'?2:1))continue
+   }
+   return {at:Date.now(),provider,fallback:Boolean(key&&provider==='GeckoTerminal'),data}
   }catch{}
  }
  throw Error('Feed unavailable')
 }
 http.createServer(async(req,res)=>{
  const path=req.url.split('?')[0]
+ res.setHeader('X-Content-Type-Options','nosniff')
  if(path==='/'||path==='/index.html'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(home)}
- if(path!=='/api/pools'){res.writeHead(404);return res.end()}
+ const m=path.match(/^\/api\/(?:(pools)|(token|history)\/([1-9A-HJ-NP-Za-km-z]{32,44}))$/)
+ if(!m){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type','application/json')
  try{
-  if(!cache||Date.now()-cache.at>60000)await(pending??=getPools().finally(()=>pending=null))
-  res.end(JSON.stringify(cache))
+  const hit=cache.get(path)
+  if(hit&&Date.now()-hit.at<60000)return res.end(JSON.stringify(hit))
+  if(!pending.has(path)){
+   const now=Math.floor(Date.now()/60000)
+   if(now!==minute){minute=now;requests=0}
+   if(m[2]&&(++requests>24||pending.size>=5)){res.writeHead(429);return res.end('{}')}
+   pending.set(path,read(m[1]||m[2],m[3]).then(result=>{
+    cache.set(path,result)
+    if(cache.size>100)cache.delete(cache.keys().next().value)
+    return result
+   }).finally(()=>pending.delete(path)))
+  }
+  res.end(JSON.stringify(await pending.get(path)))
  }catch{res.writeHead(503);res.end('{}')}
 }).listen(process.env.PORT||3000,process.env.HOST||'127.0.0.1',()=>console.log('Overlap ready on port '+(process.env.PORT||3000)))
-

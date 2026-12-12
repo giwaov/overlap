@@ -4,7 +4,7 @@ import {once} from 'node:events'
 import http from 'node:http'
 const script=readFileSync(new URL('./index.html',import.meta.url),'utf8').split('<script>')[1].split('</script>')[0]
 new Function(script)
-const {snapshot,derive,parse,pairs,poolRows}=new Function(script.split('function defaultPair')[0]+';return {snapshot,derive,parse,pairs,poolRows}')()
+const {snapshot,derive,parse,pairs,poolRows,signals,later,archive,closedHours}=new Function(script.split('function defaultPair')[0]+';return {snapshot,derive,parse,pairs,poolRows,signals,later,archive,closedHours}')()
 assert.equal(new Set(snapshot.map(p=>p.id)).size,20)
 for(let w=0;w<3;w++){
  const rows=poolRows(snapshot,w)
@@ -37,6 +37,18 @@ assert.equal(sample.length,2)
 assert.deepEqual(sample.map(x=>x.m),[146,21])
 assert.deepEqual(sample.map(x=>x.size.toFixed(2)),['29.10','281.51'])
 console.log('PASS: 60 observations, 1,710 pair comparisons, invalid sets, deduplication and recorded API fields')
+const leads=signals(snapshot,later)
+assert.equal(leads[0].a.id,archive.id)
+assert.equal(leads[0].b.u,155)
+assert.equal(leads[0].a.u,163)
+assert.equal(leads[0].vol.toFixed(3),'-0.717')
+assert.equal(signals(snapshot,[]).length,0)
+assert.equal(signals(snapshot,later,100000).length,0)
+const bars=closedHours(archive.data,archive.at)
+assert.equal(bars.length,48)
+assert.equal(bars.slice(-24).reduce((x,y)=>x+y,0).toFixed(2),'1076163.50')
+assert.equal(closedHours([],archive.at).filter(x=>x===null).length,48)
+console.log('PASS: briefing, sample exclusions, missing hours and closed volume')
 const old=http.createServer
 let server
 http.createServer=(...args)=>server=old(...args)
@@ -49,6 +61,22 @@ const base='http://127.0.0.1:'+server.address().port
 try{
  assert.equal((await fetch(base)).status,200)
  for(let path of ['/.env','/server.mjs','/.git/config'])assert.equal((await fetch(base+path)).status,404)
+ for(const path of ['/api/token/bad','/api/history/invalid','/api/history/'+archive.id+'/extra'])assert.equal((await fetch(base+path)).status,404)
+ const localFetch=global.fetch
+ let calls=0
+ global.fetch=async url=>{
+   calls++
+   assert.ok(url.startsWith('https://api.geckoterminal.com/api/v2/networks/solana/'))
+   return Response.json({data:url.includes('ohlcv')?{attributes:{ohlcv_list:[[3600,1,2,3,4,500]]}}:recorded})
+ }
+ try{
+  const testUrl=base+'/api/token/'+archive.id
+  const tokens=await Promise.all([localFetch(testUrl),localFetch(testUrl)])
+  assert.equal((await tokens[0].json()).data.length,2)
+  assert.equal(calls,1)
+  assert.deepEqual((await (await localFetch(base+'/api/history/'+archive.id)).json()).data,[[3600,500]])
+  console.log('PASS: token lookup, hourly mapping, cache and route validation with fixtures')
+ }finally{global.fetch=localFetch}
  const response=await fetch(base+'/api/pools')
  if(response.status===200){let live=await response.json();assert.ok(poolRows(parse(live.data),0).length>=2);console.log('PASS: live public feed')}
  else{assert.equal(response.status,503);console.log('PASS: feed failure handled with HTTP 503. Live data unavailable.')}

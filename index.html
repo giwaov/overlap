@@ -103,9 +103,17 @@ h1{font-size:clamp(31px,8.7vw,45px)}h1 em{display:block}h2{font-size:30px}
 #list button.mark{background:#1f373c;color:white;opacity:1}
 @media(min-width:741px) and (max-width:1050px){#choices{gap:9px}#choices button{padding:19px 14px}#choices .entry b{font-size:13px}#choices svg{right:11px;top:15px}}
 @media(max-width:740px){#choices{grid-template-columns:1fr}#choices button{padding:19px}#choices .multiple{font-size:34px;margin-top:14px}#choices .subline{margin-bottom:16px}#altTime{position:absolute;top:21px;right:0}#altTime button{padding:7px 9px;font-size:12px}#pools table,#pools tbody{display:block}#pools thead{display:none}#list tr{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;padding:15px 9px;border-top:1px solid var(--rule);align-items:center}#list td{border:0;padding:0;font-size:14px;text-align:left}#list td:first-child{grid-column:span 2;overflow:hidden;text-overflow:ellipsis}#list td:last-child{grid-row:1;grid-column:3;justify-self:end}#list td:last-child button{padding:4px 9px}#list td[data-t]:before{content:attr(data-t);display:block;font:11px var(--mono);color:var(--muted);text-transform:uppercase;margin-bottom:2px}#list td:nth-child(5){grid-column:span 2}#list td:nth-child(6):after{display:none}}
-@media(prefers-reduced-motion:no-preference){@keyframes reveal{from{opacity:.1;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}#choices button,.dial,dialog[open]{animation:reveal .33s ease-out both}#choices button:nth-child(2){animation-delay:.04s}#choices button:nth-child(3){animation-delay:.08s}}</style>
+@media(prefers-reduced-motion:no-preference){@keyframes reveal{from{opacity:.1;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}#choices button,.dial,dialog[open]{animation:reveal .33s ease-out both}#choices button:nth-child(2){animation-delay:.04s}#choices button:nth-child(3){animation-delay:.08s}}#interval,.dispatch small,.dispatchLead small,#hoursPanel small{font:12px var(--mono);letter-spacing:.03em}
+.dispatchLead{background:radial-gradient(ellipse at 100% 130%,#195951,transparent 57%),#10181c;color:white;margin:22px 0 4px;border-radius:15px;padding:clamp(22px,3vw,50px)}
+.dispatchLead small,.dispatchLead p{color:#95e1d3}.dispatchLead h2{font:normal clamp(29px,3.6vw,61px)/1.04 var(--serif);letter-spacing:-.035em;max-width:26em;margin:22px 0}.dispatchLead p{margin-bottom:0}
+.dispatch{display:grid;grid-template-columns:1.15fr 1.3fr 1fr 1fr 1fr auto;align-items:center;gap:10px;border-bottom:1px solid var(--rule);padding:25px 0}
+.dispatch div{min-width:0;overflow-wrap:anywhere}.dispatch h3{font:24px var(--serif);margin:9px 0}.dispatch strong{font:32px var(--serif);display:block;margin:6px 0}.dispatch span{font-size:13px}.dispatch small,#brief>p,#insight p,#hoursPanel p{color:var(--muted)}
+.minus{color:#994411}.plus{color:#006455}#lookup{padding:18px;background:#e9ede7;border-radius:12px;margin:0 0 25px}#mint{flex:1;min-width:150px}#results:not(:empty){padding-top:15px}#results button{margin:4px;white-space:normal;height:auto;min-height:42px}
+#insight a{margin-right:20px}#insight table{min-width:0;margin-top:12px;width:100%}#insight td{font-size:14px;padding:7px 2px;white-space:normal}#hoursPanel{margin-top:22px}.bars{display:flex;align-items:end;height:122px;gap:2px;margin:12px 0}.bars button{flex:1;padding:0;min-width:0;border-radius:2px 2px 0 0;background:#15786c}.bars .older{background:#aa6735}.bars .missing{background:transparent;border-bottom:2px dotted grey}.bars button:hover,.bars button:focus{background:#151a1d}
+@media(max-width:980px){.dispatch{grid-template-columns:1fr 1fr}.dispatch>div:first-child{grid-column:1/-1}.dispatch button{justify-self:start}nav button{padding-inline:3px}#insight td{font-size:12px}#interval{font-size:11px}}
+</style>
 <header><div class=bar><div class=flex><a class=brand href="#compare" aria-label="Overlap home"><svg viewBox="0 0 52 42" aria-hidden=true><ellipse cx="16" cy="21" rx="12.8" ry="18" transform="rotate(12 16 21)" stroke-width="1.55"/><ellipse cx="18.8" cy="21" rx="12.8" ry="18" transform="rotate(17 18.8 21)" stroke-width="1.55"/><ellipse cx="21.6" cy="21" rx="12.8" ry="18" transform="rotate(22 21.6 21)" stroke-width="1.55"/><ellipse cx="24.4" cy="21" rx="12.8" ry="18" transform="rotate(27 24.4 21)" stroke-width="1.55"/><ellipse cx="27.2" cy="21" rx="12.8" ry="18" transform="rotate(32 27.2 21)" stroke-width="1.55"/><ellipse cx="30" cy="21" rx="12.8" ry="18" transform="rotate(37 30 21)" stroke-width="1.55"/><ellipse cx="32.8" cy="21" rx="12.8" ry="18" transform="rotate(42 32.8 21)" stroke-width="1.55"/><ellipse cx="35.599999999999994" cy="21" rx="12.8" ry="18" transform="rotate(47 35.599999999999994 21)" stroke-width="1.55"/></svg>Overlap</a>
-<nav aria-label="Research views"><button data-page=compare>Compare</button><button data-page=discover>Discover</button><button data-page=pools>Pool explorer</button></nav></div>
+<nav aria-label="Research views"><button data-page=compare>Compare</button><button data-page=brief>Briefing</button><button data-page=discover>Discover</button><button data-page=pools>Pools</button></nav></div>
 <div class=flex><span class=chain><svg viewBox="0 0 24 20"><path stroke=none fill=currentColor d="M4 1H24L20 5H0ZM0 8H20L24 12H4ZM4 15H24L20 19H0Z"/></svg>Solana</span><button id=refresh aria-label="Refresh market data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1.3 7M20 4v6h-6"/></svg><span>Refresh data</span></button></div></div></header>
 <main><div id=status role=status></div><div class=lead><div><div class=meta><span id=stamp></span><button id=reset>Reset</button></div><h1 id=headline></h1></div><div hidden id=altTime></div><button class=btn id=share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-7 5-5 5 5M4 14v6h16v-6"/></svg><span>Export<span> story</span></span></button></div>
 <div id=compare>
@@ -115,9 +123,12 @@ h1{font-size:clamp(31px,8.7vw,45px)}h1 em{display:block}h2{font-size:30px}
 </div><div class=footline><p id=intro></p><button id=proof><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h1m4 0h1m-6 4h1m4 0h1"/></svg> Check the math</button></div></div>
 <div class="between credit"><span id=source></span><div class=row><a id=linkA target=_blank rel=noopener>Pool A</a><a id=linkB target=_blank rel=noopener>Pool B</a><a id=why href="#method">Methodology</a></div></div>
 <section><h2>What drives the volume gap?</h2><div id=formula><div class=eq id=equation></div><p id=readout></p></div><div id=breakdown class=scroll></div><p id=explain class=note></p></section></div>
-<section id=discover hidden><div class="row between"><div class=tools><select id=metric aria-label="Find similar pools by"><option value=n>Similar trade counts</option><option value=v>Similar volume</option><option value=b>Similar buyer counts</option></select><select id=floor aria-label="Minimum traders"><option value=100>100+ traders</option><option value=500>500+ traders</option><option value=1>All sample sizes</option></select></div></div>
+<section id=brief hidden>
+<div class="row between"><span id=interval></span><button class=btn id=exportBrief>Download notes ↓</button></div>
+<div id=stories></div><p id=sample></p><p>Each observation covers one rolling hour. Pools are matched by address. The counts cannot tell us which traders returned. Refresh data for an updated comparison.</p>
+</section><section id=discover hidden><div class="row between"><div class=tools><select id=metric aria-label="Find similar pools by"><option value=n>Similar trade counts</option><option value=v>Similar volume</option><option value=b>Similar buyer counts</option></select><select id=floor aria-label="Minimum traders"><option value=100>100+ traders</option><option value=500>500+ traders</option><option value=1>All sample sizes</option></select></div></div>
 <p id=pairnote class=note></p><div id=choices></div></section>
-<section id=pools hidden><div class="row between"><div class=tools><input type=search id=query placeholder="Pair or pool address" aria-label="Search pools"><select id=sort aria-label="Sort by"><option value=n>Trades</option><option value=v>Volume</option><option value=u>Unique traders</option><option value=r>Overlap</option><option value=freq>Trades per trader</option></select><button id=csv>CSV</button></div></div>
+<section id=pools hidden><form id=lookup><div class=row><input id=mint aria-label="Solana token mint" placeholder="Paste a Solana token mint" maxlength=48 required><button class=btn id=findMint>Find pools ↗</button></div><div id=results role=status></div></form><div class="row between"><div class=tools><input type=search id=query placeholder="Pair or pool address" aria-label="Search pools"><select id=sort aria-label="Sort by"><option value=n>Trades</option><option value=v>Volume</option><option value=u>Unique traders</option><option value=r>Overlap</option><option value=freq>Trades per trader</option></select><button id=csv>CSV</button></div></div>
 <p class=note id=context></p><div class=scroll><table><thead><tr><th>Pool</th><th>Trades</th><th>Volume</th><th>Traders</th><th>Trades / trader</th><th>Both sides</th><th>Compare</th></tr></thead><tbody id=list></tbody></table></div></section>
 <details id=method><summary>Method &amp; limitations</summary>
 <p>Each observation is a Solana pool address in one rolling window on page one of the trending feed. The selected sample does not represent all of Solana. New pools may have less history than the window. Windows overlap. A trader identifier may represent automation and one person may control several identifiers.</p>
@@ -159,6 +170,113 @@ const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v,num=n=>n
 const gt='https://api.geckoterminal.com/api/v2/networks/solana/trending_pools',url=a=>'https://www.geckoterminal.com/solana/pools/'+a.id
 let data=snapshot,w=2,lens=0,rows,A,B,period,date='12 Dec 2026 · replay',provider='GeckoTerminal',total=20,filtered=[],summaryText
 function poolRows(data,w){return data.flatMap(a=>{const d=derive(a.windows[w]);return d?[{...a,...d}]:[]})}
+const later=[{"id": "12y22NrWKkEM7evms59xr8VFcBoLu1aqspmtv77DQXv2", "name": "BEAT/SOL", "windows": [null, null, [1005, 917, 1530, 8737, 434169.116645589]]}, {"id": "5enUU5Q6FZhMa643KRhX2UrXyfs4dtCrvj9S4uSEEGCh", "name": "CALYPSO/ANT", "windows": [null, null, [304, 302, 504, 1061, 85511.1244815061]]}, {"id": "DRAf8QxQY86h7yeHdo9GytXAF6GoTTT8oZjknwXV6dCS", "name": "PENGUIN/SOL", "windows": [null, null, [45, 53, 88, 130, 15134.9497946566]]}, {"id": "A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq", "name": "Punch/SOL", "windows": [null, null, [148, 194, 288, 541, 42036.5963624184]]}, {"id": "45YzTFoNHrkgvg2UDmCGGALhYcarVXutu3C3Y4bwBkWX", "name": "TA/SOL", "windows": [null, null, [180, 251, 364, 791, 29773.5743355954]]}, {"id": "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo", "name": "TWO/SOL", "windows": [null, null, [96, 87, 161, 271, 14966.0733703266]]}, {"id": "HBrSbaiVC3aMwbMLgz3HgjfmA2oftSoPShweqY1Bfq6M", "name": "MERKLE/SOL", "windows": [null, null, [60, 52, 92, 175, 8705.2220878462]]}, {"id": "ctAdHpqLb6XFdKMjhKHRnv28uP6pe3f66ABUDv7CKhG", "name": "QEPE/WBTC", "windows": [null, null, [63, 67, 121, 195, 7621.3570952644]]}, {"id": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz", "name": "mihao/SOL", "windows": [null, null, [69, 46, 103, 200, 12845.4253924063]]}, {"id": "5uTwG3y3F5cx4YkodgTjWEHDrX5HDKZ5bZZ72x8eQ6zE", "name": "PONKE/SOL", "windows": [null, null, [38, 11, 46, 88, 8885.1422198624]]}, {"id": "7nVP4qykvMpEuhobyrzCn1TQiz7K8PMK5UXQeeBrZyh", "name": "Aliens/SOL", "windows": [null, null, [4, 5, 9, 10, 92.9658947905]]}, {"id": "8XaK2NrSqHPvKPEAGb8emmzZn9iRQ2QPcxDcqT8picfW", "name": "LAURA/WBTC", "windows": [null, null, [69, 37, 97, 165, 21099.505857153]]}, {"id": "BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1", "name": "AgenC/SOL", "windows": [null, null, [44, 52, 84, 152, 6012.3879581306]]}, {"id": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8", "name": "JOB/SOL", "windows": [null, null, [111, 131, 163, 506, 21453.6591390315]]}, {"id": "3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD", "name": "TripleT/SOL", "windows": [null, null, [39, 18, 49, 75, 7757.1806672828]]}, {"id": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr", "name": "CLAUDIA/SOL", "windows": [null, null, [83, 60, 126, 213, 19549.3925890441]]}, {"id": "BZNokmZvG8N6rA3ja22ZbHYtaU6sJavc6tbVQkhQ4gS8", "name": "hacked/SOL", "windows": [null, null, [95, 105, 168, 270, 11107.1456760305]]}, {"id": "6uqhPBq53KRT2V4BTfTFg39SU8nw26ycEQrv9L7SB1cK", "name": "FAUCAT/SOL", "windows": [null, null, [1231, 1114, 1677, 11400, 347577.204660364]]}, {"id": "5KXE8RMF7iW9Ptn665AHfzsMFjYb4LV2Ta8eZEtsTwWC", "name": "DOOD/USDC", "windows": [null, null, [7, 46, 52, 183, 12517.8654387929]]}, {"id": "8J8PNi7n269rFdxzyWzKDqgdT24tfrz38LBU38okTwWQ", "name": "Suzy/SOL", "windows": [null, null, [93, 39, 119, 153, 5521.8758011315]]}],archive={"id": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8", "provider": "GeckoTerminal", "at": 1797100380000, "data": [[1797098400, 12713.077060842215], [1797094800, 23790.576385490185], [1797091200, 30486.23534347977], [1797087600, 60524.1058244826], [1797084000, 97053.02936737568], [1797080400, 71412.73379691137], [1797076800, 19732.278582006908], [1797073200, 26430.70543325127], [1797069600, 46270.23079484036], [1797066000, 88037.0031221456], [1797062400, 32174.107115817445], [1797058800, 27578.200109184072], [1797055200, 31352.597798248345], [1797051600, 61421.61903680927], [1797048000, 66622.47671817368], [1797044400, 22860.96754267851], [1797040800, 55063.967479846644], [1797037200, 53214.038816153035], [1797033600, 23330.88840975419], [1797030000, 26313.52168974541], [1797026400, 78734.82087164029], [1797022800, 57037.81433916211], [1797019200, 21016.552070129135], [1797015600, 28854.424503083766], [1797012000, 26850.60505069998], [1797008400, 32119.685194409016], [1797004800, 48791.35564167277], [1797001200, 24712.672067246913], [1796997600, 39182.11951441928], [1796994000, 21458.74514263641], [1796990400, 28417.177106349794], [1796986800, 81276.37166834877], [1796983200, 26349.410853381964], [1796979600, 40995.91258813509], [1796976000, 29325.797856533518], [1796972400, 39326.18769331771], [1796968800, 73243.13038011595], [1796965200, 26376.402480263314], [1796961600, 35633.85377106539], [1796958000, 24102.90101531842], [1796954400, 37794.00300383064], [1796950800, 20651.026286880686], [1796947200, 25074.516104307193], [1796943600, 35900.12982094576], [1796940000, 20722.864239688148], [1796936400, 45655.52124987649], [1796932800, 89650.16209265159], [1796929200, 25198.428195376895], [1796925600, 9432.887222988946], [1796922000, 11832.804953518817]]}
+function signals(early,late,floor=100){
+ const prior=new Map(poolRows(early,2).map(a=>[a.id,a]))
+ return poolRows(late,2).flatMap(a=>{
+  const b=prior.get(a.id)
+  if(!b||Math.min(a.u,b.u)<floor||!b.v||!a.v)return []
+  const vol=a.v/b.v-1,users=a.u/b.u-1
+  return [{a,b,vol,users,gap:Math.abs(vol-users),split:vol*users<0}]
+ }).sort((x,y)=>Number(y.split)-Number(x.split)||y.gap-x.gap)
+}
+function closedHours(raw,at){
+ const end=Math.floor(at/3600000)*3600,values=new Map(raw)
+ return Array.from({length:48},(_,i)=>values.get(end-(48-i)*3600)??null)
+}
+function delta(x){return (x>0?'+':'')+(100*x).toFixed(1)+'%'}
+function node(tag,s,cls=''){const el=document.createElement(tag);el.textContent=s;el.className=cls;return el}
+function action(s,fn){const el=node('button',s,'btn');el.onclick=fn;return el}
+function sourceLink(a){const el=node('a','View pool ↗');el.href=url(a);el.target='_blank';el.rel='noopener';return el}
+function whenUTC(ms){return new Date(ms).toISOString().slice(0,16).replace('T',' ')+' UTC'}
+let lastRead,previous,feed,feedDate,report
+function briefing(){
+ const original=data===snapshot
+ const early=original||!previous?snapshot:previous.data
+ const late=original?later:data
+ feedDate=(original||!previous?'12 Dec 2026 · earlier replay':whenUTC(previous.at))+'  →  '+(original?'12 Dec 2026 · 18:32 UTC':date)
+ const common=poolRows(late,2).filter(x=>poolRows(early,2).some(y=>y.id===x.id)).length
+ feed=signals(early,late)
+ set('interval',feedDate)
+ set('sample',common+' pools in both samples · '+feed.length+' with 100+ traders and positive volume in each hour. Opposite moves first, then largest gap in growth rates.')
+ const list=$('stories');list.replaceChildren()
+ if(!feed.length){list.append(node('p','No qualifying matches. Missing pools have no measured change. Reset to see the recorded briefing.'));$('exportBrief').disabled=true;return}
+ $('exportBrief').disabled=false
+ report=['Overlap  /  Solana · rolling one-hour observations',feedDate,$('sample').textContent,'Sources: '+(original||!previous?'GeckoTerminal':previous.provider)+' → '+provider,'Trader counts are identifiers, not people. Two snapshots cannot measure retention or intent.']
+ feed.forEach(({a,b,vol,users,split},i)=>{
+  const entry=node('article','','dispatch')
+  const title=node('div','')
+  title.append(node('small',String(i+1).padStart(2,'0')+'   /   '+(split?'DIVERGENCE':'IN STEP')),node('h3',a.name))
+  entry.append(title)
+  const vals=[['USD volume',vol,usd(b.v),usd(a.v)],['Unique traders',users,num(b.u),num(a.u)],['Trades per trader',a.freq/b.freq-1,rate(b.freq),rate(a.freq)],['Mean trade',a.size/b.size-1,usd(b.size),usd(a.size)]]
+  report.push('',a.name+' · '+url(a))
+  for(const [label,d,x,y] of vals){
+   const col=node('div','');col.append(node('small',label),node('strong',delta(d),d<0?'minus':'plus'),node('span',x+' → '+y));entry.append(col)
+   report.push(label+' '+x+' → '+y+' ('+delta(d)+')')
+  }
+  entry.append(action('Inspect ↗',()=>historyView(a,b,feedDate)))
+  if(!i){
+   const line=a.name+' volume '+(vol<0?'fell ':'rose ')+pct(Math.abs(vol))+(split?' even as ':' while ')+'the trader count '+(users<0?'fell':'rose')+' from '+num(b.u)+' to '+num(a.u)+'.'
+   const lead=node('div','','dispatchLead')
+   lead.append(node('small','01    /    THE LEAD     •     SOLANA'),node('h2',line),node('p',num(b.n)+' → '+num(a.n)+' trades. '+(a.freq<b.freq?'Fewer':'More')+' trades per trader, '+(a.size<b.size?'smaller':'larger')+' average size.'))
+   list.append(lead)
+  }
+  list.append(entry)
+ })
+}
+async function readFeed(kind,id){
+ const path=kind==='token'?'tokens/'+id+'/pools':'pools/'+id+'/ohlcv/hour?aggregate=1&limit=168&currency=usd'
+ if(location.protocol!=='file:'){
+  const r=await fetch('./api/'+kind+'/'+id,{signal:AbortSignal.timeout(10500)})
+  if(!r.ok)throw Error()
+  return r.json()
+ }
+ const r=await fetch(gt.replace('trending_pools',path),{signal:AbortSignal.timeout(6000)})
+ const {data}=await r.json()
+ return {data:kind==='token'?data:data.attributes.ohlcv_list.map(c=>[c[0],c[5]]),at:Date.now(),provider:'GeckoTerminal'}
+}
+function chartHours(el,r){
+ const vals=closedHours(r.data,r.at),peak=Math.max(1,...vals),bars=node('div','','bars')
+ el.replaceChildren(node('small','HOURLY USD VOLUME   /   LAST 48 CLOSED HOURS'))
+ const label=node('p','Select a bar to read the hour. Dotted marks indicate missing data.')
+ vals.forEach((v,i)=>{
+  const s=whenUTC((Math.floor(r.at/3600000)-48+i)*3600000)+' · '+(v===null?'Unavailable':usd(v))
+  const bar=node('button','');bar.title=s;bar.setAttribute('aria-label',s)
+  bar.style.height=Math.max(3,100*v/peak)+'%';bar.className=v===null?'missing':i<24?'older':'newer'
+  bar.onfocus=bar.onmouseenter=bar.onclick=()=>{label.textContent=s};bars.append(bar)
+ })
+ const sum=a=>a.includes(null)?'Incomplete':usd(a.reduce((x,y)=>x+y,0))
+ el.append(bars,node('b','Previous 24h   '+sum(vals.slice(0,24))+'   →   Latest 24h   '+sum(vals.slice(24))),label,node('small',r.provider+' · Retrieved '+whenUTC(r.at)+' · UTC hours'))
+}
+function historyView(a,b,stamp){
+ box(a.name,'<div id="insight"></div><div id="hoursPanel"></div>')
+ const el=$('insight'),chart=$('hoursPanel')
+ el.append(node('p',stamp+' · 1H'),sourceLink(a))
+ const t=node('table','')
+ for(const [title,fn] of [['Trades',d=>num(d.n)],['Traders',d=>num(d.u)],['Traded both ways',d=>pct(d.r)],['Trades per trader',d=>rate(d.freq)],['Mean trade',d=>usd(d.size)],['Volume',d=>usd(d.v)]]){
+  let tr=t.insertRow();tr.insertCell().textContent=title;if(b)tr.insertCell().textContent=fn(b);tr.insertCell().textContent=fn(a)
+ }
+ el.append(t,node('p','Traders × trades per trader × mean trade = volume. Trader IDs can include bots and routers.'))
+ if(a.id===archive.id)chartHours(chart,archive)
+ else chart.textContent='Loading hourly volume…'
+ const load=()=>readFeed('history',a.id).then(r=>chartHours(chart,r)).catch(()=>{if(a.id!==archive.id)chart.textContent='Hourly volume unavailable. Try again later.'})
+ if(a.id===archive.id)el.append(action('Load latest hours',load));else load()
+}
+function setupResearch(){
+ $('exportBrief').onclick=()=>{const href=URL.createObjectURL(new Blob([report.join('\n')],{type:'text/plain'}));download(href,'Overlap-briefing.txt');setTimeout(()=>URL.revokeObjectURL(href),10000)}
+ $('lookup').onsubmit=async e=>{
+  e.preventDefault();const id=$('mint').value.trim(),out=$('results')
+  if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(id)){out.textContent='Enter a Solana token mint address.';return}
+  out.textContent='Checking Solana pools…';$('findMint').disabled=true
+  try{
+   const r=await readFeed('token',id),found=poolRows(parse(r.data),2).sort((a,b)=>b.v-a.v)
+   if(!found.length)throw Error()
+   out.replaceChildren(node('p',r.provider+' · '+whenUTC(r.at)+' · 1H · sorted by volume'))
+   for(let a of found)out.append(action(a.name+' · '+a.id.slice(0,6)+' · '+num(a.u)+' traders · '+usd(a.v)+' ↗',()=>historyView(a,null,whenUTC(r.at))))
+  }catch{out.textContent='No valid one-hour results available. Check the mint or retry later.'}finally{$('findMint').disabled=false}
+ }
+}
+
 function defaultPair(){
  let p=pairs(rows)[0]||pairs(rows,'n',1)[0]; A=p.small;B=p.large
 }
@@ -233,12 +351,13 @@ function chart(c){
 }
 function show(name,up=true){
  page=name
- for(let id of ['compare','discover','pools'])$(id).hidden=id!==page
+ for(let id of ['compare','brief','discover','pools'])$(id).hidden=id!==page
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.page===name))
- $('altTime').hidden=name==='compare';$('share').hidden=name!=='compare'
+ $('altTime').hidden=name==='compare'||name==='brief';$('share').hidden=name!=='compare'
  if(name==='compare'){
  const [a,b]=story();$('headline').replaceChildren(a+' ',document.createElement('em'));$('headline').lastChild.textContent=b
- }else set('headline',name==='discover'?'Find a matched pair.':'Solana pool explorer.')
+ }else set('headline',name==='brief'?'What changed?':name==='discover'?'Find a matched pair.':'Solana pool explorer.')
+ if(name==='brief'){briefing();set('stamp','SOLANA   /   1H BRIEFING')}else set('stamp',date+'  /  '+rows.length+' pools')
  if(up)window.scrollTo(0,0)
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.page))
@@ -339,7 +458,7 @@ function csv(){
 }
 $('csv').onclick=()=>download('data:text/csv;charset=utf-8,'+encodeURIComponent(csv()),'Overlap-'+period+'.csv')
 function replay(){
- page='compare';data=snapshot;w=2;lens=0;date='12 Dec 2026 · replay';provider='GeckoTerminal';total=data.length;rows=poolRows(data,w);defaultPair();$('query').value='';$('metric').value='n';$('floor').value='100';set('status','');render();scrollTo(0,0)
+ lastRead=previous=null;page='compare';data=snapshot;w=2;lens=0;date='12 Dec 2026 · replay';provider='GeckoTerminal';total=data.length;rows=poolRows(data,w);defaultPair();$('query').value='';$('metric').value='n';$('floor').value='100';set('status','');render();scrollTo(0,0)
 }
 $('reset').onclick=replay
 $('refresh').onclick=async()=>{
@@ -352,12 +471,12 @@ $('refresh').onclick=async()=>{
  if(next.length<2)continue
  let when=new Date(json.at||Date.now()).toISOString().slice(0,16).replace('T',' ')+' UTC'
  total=json.data.length;provider=json.provider==='CoinGecko API'?json.provider:'GeckoTerminal';date=when
- page='compare';data=parsed;rows=next;defaultPair();$('query').value='';render()
+ const at=json.at||Date.now();if(lastRead&&at-lastRead.at>=3600000)previous=lastRead;if(!lastRead||at-lastRead.at>=3600000)lastRead={at,data:parsed,provider};data=parsed;rows=next;defaultPair();$('query').value='';render()
  set('status',json.fallback?'Using GeckoTerminal because the Pro feed was unavailable or incomplete.':'');return
  }catch{}
  }
  set('status','Refresh unavailable. The dated view is unchanged. Try again later.')
  }finally{$('refresh').disabled=$('reset').disabled=false}
 }
-replay()
+setupResearch();replay();if(location.hash==='#briefing')show('brief')
 </script></html>
