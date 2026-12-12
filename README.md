@@ -1,9 +1,15 @@
 # Overlap · Solana field notes
+[Open the live dashboard](https://overlap-giwaov.onrender.com/) · [Inspect the pool feed](https://overlap-giwaov.onrender.com/api/pools)
+
 **5,527 trades in each pool. 764 traders in one, 2,224 in the other.**
 
 Overlap finds pairs of Solana pools with similar activity and shows what that headline conceals. A reporter can choose the matching variable and sample floor, compare the two pools, audit the arithmetic and export a dated chart, caption and CSV. Created for Long Tail in December 2026 by @0xgiwa.
 
 ![Participation comparison](docs/participation.png)
+
+## Try the live demo
+
+The dashboard opens on the December 12 comparison so the example stays reproducible. Select **Trade size** to see why the volume differs by 9.67×. Choose **Refresh data** to load the latest available Solana pools, then **Discover** to compare the closest matches. The free host may need about a minute to wake up after inactivity.
 
 ## Run in under a minute
 
@@ -22,7 +28,7 @@ For Node hosting use `node server.mjs`, HOST=0.0.0.0, the host's assigned PORT a
 
 ## Deploy on Render
 
-Create a Blueprint using this repository and the included render.yaml. The service starts without credentials. Add COINGECKO_PRO_API_KEY privately in the service environment for Analyst access. Check /api/pools and the provider label after refreshing. The local test verified the recorded observations and the HTTP 503 fallback. Authenticated live refresh still needs verification on the deployed service.
+Create a Blueprint using this repository and the included render.yaml. The service starts without credentials. Add COINGECKO_PRO_API_KEY privately in the service environment for Analyst access. Check /api/pools and the provider label after refreshing. On December 12 the deployed app refreshed 20 Solana pools through GeckoTerminal. The test suite also checks how the server handles unavailable upstream data.
 
 ## How CoinGecko API is used
 
