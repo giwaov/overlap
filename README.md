@@ -1,9 +1,9 @@
 # Overlap · Solana field notes
-[Open the live dashboard](https://overlap-giwaov.onrender.com/) · [Inspect the pool feed](https://overlap-giwaov.onrender.com/api/pools)
+[Open the live dashboard](https://overlap-giwaov.onrender.com/) · [Watch the 81-second demo on X](https://x.com/0xGiwax/status/2131823675724923151) · [Read the briefing](https://overlap-giwaov.onrender.com/#briefing)
 
 **5,527 trades in each pool. 764 traders in one, 2,224 in the other.**
 
-Overlap finds pairs of Solana pools with similar activity and shows what that headline conceals. A reporter can choose the matching variable and sample floor, compare the two pools, audit the arithmetic and export a dated chart, caption and CSV. Created for Long Tail in December 2026 by @0xgiwa.
+Overlap finds pairs of Solana pools with similar activity and shows what that headline conceals. A reporter can choose the matching variable and sample floor, compare the two pools, audit the arithmetic and export a dated chart, caption and CSV. Created for Long Tail in December 2026 by [Giwa](https://x.com/0xGiwax).
 
 ![Participation comparison](docs/participation.png)
 
