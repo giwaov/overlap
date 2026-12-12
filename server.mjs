@@ -10,8 +10,8 @@ async function read(route,id){
  const path=route==='pools'?'trending_pools':route==='token'?'tokens/'+id+'/pools':'pools/'+id+'/ohlcv/hour?aggregate=1&limit=168&currency=usd'
  for(const [provider,root,headers] of sources){
   try{
-   const res=await fetch(root+path,{headers,signal:AbortSignal.timeout(4100),redirect:'error'})
-   if(!res.ok)continue
+   const res=await fetch(root+path,{headers:{'Accept':'application/json','User-Agent':'Overlap/1.1 (+https://github.com/giwaov/overlap)',...headers},signal:AbortSignal.timeout(4100),redirect:'error'})
+   if(!res.ok){console.warn(provider,route,res.status);continue}
    const body=await res.json()
    let data
    if(route==='history'){
@@ -22,7 +22,7 @@ async function read(route,id){
     if(data.filter(a=>a.attributes.transactions?.h1?.unique_traders>0).length<(route==='pools'?2:1))continue
    }
    return {at:Date.now(),provider,fallback:Boolean(key&&provider==='GeckoTerminal'),data}
-  }catch{}
+  }catch(e){console.warn(provider,route,e.name)}
  }
  throw Error('Feed unavailable')
 }

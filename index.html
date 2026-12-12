@@ -128,7 +128,7 @@ h1{font-size:clamp(31px,8.7vw,45px)}h1 em{display:block}h2{font-size:30px}
 <div id=stories></div><p id=sample></p><p>Each observation covers one rolling hour. Pools are matched by address. The counts cannot tell us which traders returned. Refresh data for an updated comparison.</p>
 </section><section id=discover hidden><div class="row between"><div class=tools><select id=metric aria-label="Find similar pools by"><option value=n>Similar trade counts</option><option value=v>Similar volume</option><option value=b>Similar buyer counts</option></select><select id=floor aria-label="Minimum traders"><option value=100>100+ traders</option><option value=500>500+ traders</option><option value=1>All sample sizes</option></select></div></div>
 <p id=pairnote class=note></p><div id=choices></div></section>
-<section id=pools hidden><form id=lookup><div class=row><input id=mint aria-label="Solana token mint" placeholder="Paste a Solana token mint" maxlength=48 required><button class=btn id=findMint>Find pools ↗</button></div><div id=results role=status></div></form><div class="row between"><div class=tools><input type=search id=query placeholder="Pair or pool address" aria-label="Search pools"><select id=sort aria-label="Sort by"><option value=n>Trades</option><option value=v>Volume</option><option value=u>Unique traders</option><option value=r>Overlap</option><option value=freq>Trades per trader</option></select><button id=csv>CSV</button></div></div>
+<section id=pools hidden><form id=lookup><div class=row><input id=mint aria-label="Solana token mint" placeholder="Paste a Solana token mint" maxlength=48 required><button class=btn id=findMint>Find pools ↗</button><button id=example type=button>Try JOB</button></div><div id=results role=status></div></form><div class="row between"><div class=tools><input type=search id=query placeholder="Pair or pool address" aria-label="Search pools"><select id=sort aria-label="Sort by"><option value=n>Trades</option><option value=v>Volume</option><option value=u>Unique traders</option><option value=r>Overlap</option><option value=freq>Trades per trader</option></select><button id=csv>CSV</button></div></div>
 <p class=note id=context></p><div class=scroll><table><thead><tr><th>Pool</th><th>Trades</th><th>Volume</th><th>Traders</th><th>Trades / trader</th><th>Both sides</th><th>Compare</th></tr></thead><tbody id=list></tbody></table></div></section>
 <details id=method><summary>Method &amp; limitations</summary>
 <p>Each observation is a Solana pool address in one rolling window on page one of the trending feed. The selected sample does not represent all of Solana. New pools may have less history than the window. Windows overlap. A trader identifier may represent automation and one person may control several identifiers.</p>
@@ -216,9 +216,9 @@ function briefing(){
   }
   entry.append(action('Inspect ↗',()=>historyView(a,b,feedDate)))
   if(!i){
-   const line=a.name+' volume '+(vol<0?'fell ':'rose ')+pct(Math.abs(vol))+(split?' even as ':' while ')+'the trader count '+(users<0?'fell':'rose')+' from '+num(b.u)+' to '+num(a.u)+'.'
+   const line=a.name+' volume '+(vol<0?'fell ':vol>0?'rose ':'changed ')+pct(Math.abs(vol))+(split?' even as ':' while ')+'the trader count '+(users<0?'fell':users>0?'rose':'held steady')+' from '+num(b.u)+' to '+num(a.u)+'.'
    const lead=node('div','','dispatchLead')
-   lead.append(node('small','01    /    THE LEAD     •     SOLANA'),node('h2',line),node('p',num(b.n)+' → '+num(a.n)+' trades. '+(a.freq<b.freq?'Fewer':'More')+' trades per trader, '+(a.size<b.size?'smaller':'larger')+' average size.'))
+   lead.append(node('small','01    /    THE LEAD     •     SOLANA'),node('h2',line),node('p',num(b.n)+' → '+num(a.n)+' trades. '+(a.freq<b.freq?'Fewer':a.freq>b.freq?'More':'Unchanged')+' trades per trader, '+(a.size<b.size?'smaller':a.size>b.size?'larger':'unchanged')+' average size.'))
    list.append(lead)
   }
   list.append(entry)
@@ -226,11 +226,11 @@ function briefing(){
 }
 async function readFeed(kind,id){
  const path=kind==='token'?'tokens/'+id+'/pools':'pools/'+id+'/ohlcv/hour?aggregate=1&limit=168&currency=usd'
- if(location.protocol!=='file:'){
+ if(location.protocol!=='file:')try{
   const r=await fetch('./api/'+kind+'/'+id,{signal:AbortSignal.timeout(10500)})
   if(!r.ok)throw Error()
-  return r.json()
- }
+  return await r.json()
+ }catch{}
  const r=await fetch(gt.replace('trending_pools',path),{signal:AbortSignal.timeout(6000)})
  const {data}=await r.json()
  return {data:kind==='token'?data:data.attributes.ohlcv_list.map(c=>[c[0],c[5]]),at:Date.now(),provider:'GeckoTerminal'}
@@ -257,19 +257,20 @@ function historyView(a,b,stamp){
   let tr=t.insertRow();tr.insertCell().textContent=title;if(b)tr.insertCell().textContent=fn(b);tr.insertCell().textContent=fn(a)
  }
  el.append(t,node('p','Traders × trades per trader × mean trade = volume. Trader IDs can include bots and routers.'))
- if(a.id===archive.id)chartHours(chart,archive)
+ if(a.id===archive.id&&b&&data===snapshot)chartHours(chart,archive)
  else chart.textContent='Loading hourly volume…'
- const load=()=>readFeed('history',a.id).then(r=>chartHours(chart,r)).catch(()=>{if(a.id!==archive.id)chart.textContent='Hourly volume unavailable. Try again later.'})
- if(a.id===archive.id)el.append(action('Load latest hours',load));else load()
+ const load=()=>readFeed('history',a.id).then(r=>chartHours(chart,r)).catch(()=>{if(a.id===archive.id){chartHours(chart,archive);chart.prepend(node('p','Live history unavailable. Showing the dated replay.'))}else chart.textContent='Hourly volume unavailable. Try again later.'})
+ if(a.id===archive.id&&b&&data===snapshot)el.append(action('Load latest hours',load));else load()
 }
 function setupResearch(){
  $('exportBrief').onclick=()=>{const href=URL.createObjectURL(new Blob([report.join('\n')],{type:'text/plain'}));download(href,'Overlap-briefing.txt');setTimeout(()=>URL.revokeObjectURL(href),10000)}
+ $('example').onclick=()=>{$('mint').value='9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump';$('lookup').requestSubmit()}
  $('lookup').onsubmit=async e=>{
   e.preventDefault();const id=$('mint').value.trim(),out=$('results')
   if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(id)){out.textContent='Enter a Solana token mint address.';return}
   out.textContent='Checking Solana pools…';$('findMint').disabled=true
   try{
-   const r=await readFeed('token',id),found=poolRows(parse(r.data),2).sort((a,b)=>b.v-a.v)
+   let r;try{r=await readFeed('token',id)}catch{if(id!=='9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump')throw Error();r={provider:'GeckoTerminal · recorded replay',at:archive.at-60000}}const found=poolRows(r.data?parse(r.data):later.filter(x=>x.id===archive.id),2).sort((a,b)=>b.v-a.v)
    if(!found.length)throw Error()
    out.replaceChildren(node('p',r.provider+' · '+whenUTC(r.at)+' · 1H · sorted by volume'))
    for(let a of found)out.append(action(a.name+' · '+a.id.slice(0,6)+' · '+num(a.u)+' traders · '+usd(a.v)+' ↗',()=>historyView(a,null,whenUTC(r.at))))

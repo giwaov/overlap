@@ -38,7 +38,7 @@ For Node hosting use `node server.mjs`, HOST=0.0.0.0, the host's assigned PORT a
 
 ## Deploy on Render
 
-Create a Blueprint using this repository and the included render.yaml. The service starts without credentials. Add COINGECKO_PRO_API_KEY privately in the service environment for Analyst access. Check /api/pools and the provider label after refreshing. On December 12 the deployed app refreshed 20 Solana pools through GeckoTerminal. The test suite also checks how the server handles unavailable upstream data.
+Create a Blueprint using this repository and the included render.yaml. The service starts without credentials. Add COINGECKO_PRO_API_KEY privately in the service environment for Analyst access. Check /api/pools and the provider label after refreshing. Public requests from shared hosts can fail. All three routes have a browser fallback to GeckoTerminal. If both fail, Try JOB provides a labeled recorded sample, and Refresh leaves the displayed data intact. The test suite also checks how the server handles unavailable upstream data.
 
 ## How CoinGecko API is used
 
